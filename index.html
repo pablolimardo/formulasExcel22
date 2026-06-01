@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fórmulas en Excel · Informática Aplicada 2°2°</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-2: #21262d;
+  --primary: #2ea043;
+  --primary-dim: #1a7f37;
+  --text: #e6edf3;
+  --text-dim: #7d8590;
+  --accent: #f778ba;
+  --warning: #fbbf24;
+  --success: #10b981;
+  --code-bg: #0d1117;
+}
+
+[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f6f8fa;
+  --surface-2: #eaeef2;
+  --primary: #2ea043;
+  --primary-dim: #1a7f37;
+  --text: #24292f;
+  --text-dim: #57606a;
+  --accent: #d63384;
+  --warning: #f59e0b;
+  --success: #059669;
+  --code-bg: #f6f8fa;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding: 20px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+header {
+  background: linear-gradient(135deg, #1a7f37, #2ea043);
+  padding: 40px;
+  border-radius: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 10px 40px rgba(46, 160, 67, 0.3);
+  color: white;
+}
+
+h1 {
+  font-size: 2.2em;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  font-size: 1.1em;
+  opacity: 0.95;
+  margin-bottom: 15px;
+}
+
+.meta {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  font-size: 0.95em;
+  opacity: 0.9;
+}
+
+.nav {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 10px;
+  z-index: 100;
+}
+
+.nav-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9em;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.nav-btn:hover {
+  transform: translateY(-2px);
+}
+
+.theme-btn {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.section {
+  background: var(--surface);
+  padding: 30px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  border: 2px solid var(--surface-2);
+}
+
+.section-title {
+  font-size: 1.8em;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+.ejercicio {
+  background: var(--surface-2);
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border-left: 5px solid var(--primary);
+}
+
+.ej-titulo {
+  font-size: 1.3em;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+
+.ej-desc {
+  color: var(--text-dim);
+  margin-bottom: 20px;
+  line-height: 1.8;
+  font-size: 1.05em;
+}
+
+.contexto {
+  background: rgba(46, 160, 67, 0.1);
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  border-left: 3px solid var(--primary);
+  font-size: 1.05em;
+}
+
+.contexto strong {
+  color: var(--primary);
+}
+
+.tarea {
+  background: rgba(16, 185, 129, 0.1);
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  border-left: 3px solid var(--success);
+}
+
+.tarea-titulo {
+  font-weight: 700;
+  color: var(--success);
+  margin-bottom: 10px;
+}
+
+.pasos {
+  background: var(--code-bg);
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  border: 1px solid var(--surface-2);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.95em;
+}
+
+.paso {
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--surface-2);
+}
+
+.paso:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.paso-numero {
+  font-weight: 700;
+  color: var(--primary);
+  display: inline-block;
+  width: 30px;
+}
+
+.formula {
+  background: rgba(46, 160, 67, 0.15);
+  padding: 12px;
+  border-radius: 6px;
+  margin: 10px 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.checkmark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+  padding: 15px;
+  background: rgba(16, 185, 129, 0.1);
+  border-radius: 8px;
+  border-left: 3px solid var(--success);
+}
+
+.checkmark-icon {
+  font-size: 1.5em;
+  color: var(--success);
+}
+
+.bonus {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.15), rgba(251, 191, 36, 0.05));
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+  border: 2px solid var(--warning);
+}
+
+.bonus-titulo {
+  font-size: 1.2em;
+  font-weight: 700;
+  color: var(--warning);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tip {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(59, 130, 246, 0.05));
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+  border-left: 3px solid #3b82f6;
+  font-size: 0.95em;
+}
+
+.tip-titulo {
+  font-weight: 700;
+  color: #3b82f6;
+  margin-bottom: 8px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.card {
+  background: var(--surface-2);
+  padding: 20px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+}
+
+.card:hover {
+  border-color: var(--primary);
+}
+
+.card-title {
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+footer {
+  text-align: center;
+  margin-top: 50px;
+  padding: 30px;
+  background: var(--surface);
+  border-radius: 12px;
+  color: var(--text-dim);
+  font-size: 0.95em;
+}
+
+@media (max-width: 768px) {
+  h1 { font-size: 1.6em; }
+  .section { padding: 20px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .nav { top: 10px; right: 10px; gap: 5px; }
+  .nav-btn { padding: 8px 12px; font-size: 0.8em; }
+}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <button class="nav-btn theme-btn" id="themeBtn" onclick="toggleTheme()">☀️ Claro</button>
+  <button class="nav-btn" onclick="window.print()">🖨️ Imprimir</button>
+</div>
+
+<div class="container">
+
+<header>
+  <h1>📊 Fórmulas en Excel</h1>
+  <div class="subtitle">Informática Aplicada · 2°2° · Ciclo Básico Común</div>
+  <div class="meta">
+    <span>🐍 Excel Básico</span>
+    <span>🏭 ACPI · 🏗️ MMO</span>
+    <span>👥 Trabajo en Parejas</span>
+  </div>
+</header>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- INTRODUCCIÓN -->
+<!-- ════════════════════════════════════════════ -->
+
+<div class="section">
+  <div class="section-title">¿Qué es una Fórmula?</div>
+
+  <p style="font-size: 1.1em; margin-bottom: 20px; line-height: 1.8;">
+    Una <strong>fórmula en Excel</strong> es una instrucción que comienza con <code>=</code> 
+    y hace que Excel calcule automáticamente. En lugar de hacer matemática a mano, 
+    Excel lo hace por vos. Y si cambiás un número, TODO se recalcula instantáneamente.
+  </p>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">❌ Sin Fórmulas</div>
+      <p>Excel = Cuaderno digital<br>Calculás todo a mano</p>
+    </div>
+    <div class="card">
+      <div class="card-title">✅ Con Fórmulas</div>
+      <p>Excel = Calculadora inteligente<br>Calcula automáticamente</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- OPERADORES BÁSICOS -->
+<!-- ════════════════════════════════════════════ -->
+
+<div class="section">
+  <div class="section-title">📐 Operadores Básicos</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">+ Suma</div>
+      <div class="formula">=A1+B1</div>
+      <p>10 + 5 = 15</p>
+    </div>
+    <div class="card">
+      <div class="card-title">- Resta</div>
+      <div class="formula">=A1-B1</div>
+      <p>10 - 5 = 5</p>
+    </div>
+    <div class="card">
+      <div class="card-title">* Multiplicación</div>
+      <div class="formula">=A1*B1</div>
+      <p>10 × 5 = 50</p>
+    </div>
+    <div class="card">
+      <div class="card-title">/ División</div>
+      <div class="formula">=A1/B1</div>
+      <p>10 ÷ 5 = 2</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- EJERCICIO 0: CALENTAMIENTO -->
+<!-- ════════════════════════════════════════════ -->
+
+<div class="section">
+  <div class="section-title">🔥 Ejercicio 0: Calentamiento</div>
+
+  <div class="ejercicio">
+    <div class="ej-titulo">EJERCICIO 0: Tu Primera Fórmula</div>
+    <div class="ej-desc">
+      Un ejercicio simple para que practiques escribir una fórmula.
+    </div>
+
+    <div class="contexto">
+      <strong>Lo que harás:</strong> Escribe dos números y que Excel los sume.
+    </div>
+
+    <div class="pasos">
+      <div class="paso">
+        <span class="paso-numero">1</span>
+        En celda <strong>A1</strong>, escribe: <strong>100</strong>
+      </div>
+      <div class="paso">
+        <span class="paso-numero">2</span>
+        En celda <strong>A2</strong>, escribe: <strong>50</strong>
+      </div>
+      <div class="paso">
+        <span class="paso-numero">3</span>
+        En celda <strong>A3</strong>, escribe la fórmula:
+        <div class="formula">=A1+A2</div>
+      </div>
+      <div class="paso">
+        <span class="paso-numero">4</span>
+        Presiona <strong>ENTER</strong>
+      </div>
+      <div class="paso">
+        <span class="paso-numero">5</span>
+        ¿Cuál es el resultado en A3?
+        <div style="margin-top: 8px; color: var(--success); font-weight: 700;">
+          ✓ Debería ser 150
+        </div>
+      </div>
+    </div>
+
+    <div class="checkmark">
+      <div class="checkmark-icon">✓</div>
+      <div>Si te funcionó, pasá al Ejercicio 1</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- EJERCICIO 1: SUMA (ACPI) -->
+<!-- ════════════════════════════════════════════ -->
+
+<div class="section">
+  <div class="section-title">💼 Ejercicio 1: Producción Industrial (ACPI)</div>
+
+  <div class="ejercicio">
+    <div class="ej-titulo">EJERCICIO 1A: Suma de Ventas</div>
+    <div class="ej-desc">
+      Una fábrica de automatización registra sus ventas semanales.
+    </div>
+
+    <div class="contexto">
+      <strong>Contexto ACPI:</strong><br>
+      Una empresa fabrica sistemas de control automático. Necesita saber el total de ingresos por semana.
+    </div>
+
+    <div class="tarea">
+      <div class="tarea-titulo">📋 Tarea:</div>
+      <ol style="margin-left: 20px;">
+        <li style="margin-bottom: 8px;">
+          En <strong>A1</strong>, escribí el rótulo: <code>Semana 1</code>
+        </li>
+        <li style="margin-bottom: 8px;">
+          En <strong>B1</strong>, escribí: <code>$5000</code>
+        </li>
+        <li style="margin-bottom: 8px;">
+          En <strong>A2</strong>: <code>Semana 2</code><br>
+          En <strong>B2</strong>: <code>$6000</code>
+        </li>
+        <li style="margin-bottom: 8px;">
+          En <strong>A3</strong>: <code>Semana 3</code><br>
+          En <strong>B3</strong>: <code>$7000</code>
+        </li>
+        <li style="margin-bottom: 8px;">
+          En <strong>A4</strong>, escribí: <code>TOTAL</code>
+        </li>
+        <li style="margin-bottom: 8px;">
+          En <strong>B4</strong>, escribí:
+          <div class="formula">=B1+B2+B3</div>
+          (O usa: =SUM(B1:B3))
+        </li>
+      </ol>
+    </div>
+
+    <div class="tip">
+      <div class="tip-titulo">💡 Tip: SUM es más fácil</div>
+      <p>
+        En lugar de escribir =B1+B2+B3, puedes usar =SUM(B1:B3)
+        <br>SUM(B1:B3) significa "suma desde B1 hasta B3"
+      </p>
+    </div>
+
+    <div class="checkmark">
+      <div class="checkmark-icon">✓</div>
+      <div>¿Resultado correcto? Debería ser $18,000</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- EJERCICIO 1B: MULTIPLICACIÓN (MMO) -->
+<!-- ════════════════════════════════════════════ -->
+
+<div class="section">
+  <div class="section-title">🏗️ Ejercicio 1B: Presupuesto de Obra (MMO)</div>
+
+  <div class="ejercicio">
+    <div class="ej-titulo">EJERCICIO 1B: Cálculo de Costos</div>
+    <div class="ej-desc">
+      Un maestro mayor de obras necesita calcular el costo total de materiales.
+    </div>
+
+    <div class="contexto">
+      <strong>Contexto MMO:</strong><br>
+      Presupuestando una obra pequeña. Necesitan saber cuánto cuesta cada material
+      y el costo total.
+    </div>
+
+    <div class="tarea">
+      <div class="tarea-titulo">📋 Tarea:</div>
+      <p style="margin-bottom: 15px;">Armá una tabla así:</p>
+
+      <div style="background: var(--code-bg); padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px solid var(--surface-2); overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse;">
+          <tr style="border-bottom: 1px solid var(--surface-2);">
+            <td style="padding: 10px; text-align: left; font-weight: 700;">Material</td>
+            <td style="padding: 10px; text-align: left; font-weight: 700;">Cantidad</td>
+            <td style="padding: 10px; text-align: left; font-weight: 700;">Precio Unit.</td>
+            <td style="padding: 10px; text-align: left; font-weight: 700;">Subtotal</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--surface-2);">
+            <td style="padding: 10px;">Cemento</td>
+            <td style="padding: 10px;">100 bolsas</td>
+            <td style="padding: 10px;">$500</td>
+            <td style="padding: 10px;"><code>=B2*C2</code></td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--surface-2);">
+            <td style="padding: 10px;">Arena</td>
+            <td style="padding: 10px;">50 m³</td>
+            <td style="padding: 10px;">$200</td>
+            <td style="padding: 10px;"><code>=B3*C3</code></td>
+          </tr>
+        </table>
+      </div>
+
+      <ol style="margin-left: 20px;">
+        <li style="margin-bottom: 8px;">
+          Abrí Excel y replica la tabla arriba
+        </li>
+        <li style="margin-bottom: 8px;">
+          En <strong>D2</strong>, escribí:
+          <div class="formula">=B2*C2</div>
+          (cantidad × precio = costo total)
+        </li>
+        <li style="margin-bottom: 8px;">
+          Copiá la fórmula a <strong>D3</strong>
+        </li>
+        <li style="margin-bottom: 8px;">
+          Agregá una fila más con otro material (ladrillo, cal, etc.)
+        </li>
+      </ol>
+    </div>
+
+    <div class="checkmark">
+      <div class="checkmark-icon">✓</div>
+      <div>¿Costo de cemento correcto? Debería ser $50,000</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- DESAFÍO -->
+<!-- ════════════════════════════════════════════ -->
+
+<div class="section">
+  <div class="section-title">🏆 DESAFÍO: El CEO de la Fábrica</div>
+
+  <div class="ejercicio">
+    <div class="ej-titulo">DESAFÍO: Cálculo de Ganancias</div>
+    <div class="ej-desc">
+      Sos el CEO de una fábrica. Necesitás calcular cuánto ganas en una semana.
+    </div>
+
+    <div class="contexto">
+      <strong>Datos de la Fábrica:</strong>
+      <ul style="margin: 12px 0 0 20px;">
+        <li>Producción por turno: 1000 unidades</li>
+        <li>Precio de venta: $80 por unidad</li>
+        <li>Costo de producción: $30 por unidad</li>
+        <li>Turnos por semana: 5 (lunes a viernes)</li>
+      </ul>
+    </div>
+
+    <div class="tarea">
+      <div class="tarea-titulo">🎯 Preguntas (en orden):</div>
+
+      <div style="margin-top: 15px; padding: 15px; background: rgba(16, 185, 129, 0.1); border-radius: 8px;">
+        <p style="margin-bottom: 12px;">
+          <strong>1. ¿Cuántas unidades produce en una semana?</strong><br>
+          (Producción × Turnos)<br>
+          <span style="color: var(--success); font-weight: 700;">✓ Respuesta: 5,000 unidades</span>
+        </p>
+      </div>
+
+      <div style="margin-top: 12px; padding: 15px; background: rgba(16, 185, 129, 0.1); border-radius: 8px;">
+        <p style="margin-bottom: 12px;">
+          <strong>2. ¿Cuánto GANA en ventas (ingresos)?</strong><br>
+          (Unidades × Precio de venta)<br>
+          <span style="color: var(--success); font-weight: 700;">✓ Respuesta: $400,000</span>
+        </p>
+      </div>
+
+      <div style="margin-top: 12px; padding: 15px; background: rgba(16, 185, 129, 0.1); border-radius: 8px;">
+        <p style="margin-bottom: 12px;">
+          <strong>3. ¿Cuánto CUESTA producir?</strong><br>
+          (Unidades × Costo unitario)<br>
+          <span style="color: var(--success); font-weight: 700;">✓ Respuesta: $150,000</span>
+        </p>
+      </div>
+
+      <div style="margin-top: 12px; padding: 15px; background: rgba(16, 185, 129, 0.1); border-radius: 8px;">
+        <p style="margin-bottom: 12px;">
+          <strong>4. ¿Cuál es la GANANCIA NETA?</strong><br>
+          (Ingresos - Costos)<br>
+          <span style="color: var(--success); font-weight: 700;">✓ Respuesta: $250,000</span>
+        </p>
+      </div>
+
+      <div class="bonus">
+        <div class="bonus-titulo">⭐ BONUS (si termináste):</div>
+        <p>
+          El CEO dice que próxima semana van a trabajar <strong>6 turnos</strong> 
+          (porque es un día feriado que trabajan).
+          <br><br>
+          <strong>Sin cambiar tus fórmulas manualmente,</strong> 
+          ¿cuál sería la nueva ganancia?
+        </p>
+        <p style="margin-top: 10px; color: var(--text-dim); font-size: 0.95em;">
+          <em>Pista: Si usaste fórmulas que hacen referencia a las celdas, 
+          solo cambiá un número y TODO se recalcula.</em>
+        </p>
+      </div>
+    </div>
+
+    <div class="checkmark">
+      <div class="checkmark-icon">🏆</div>
+      <div>¿Completaste el desafío? ¡Ganaste!</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- RESUMEN -->
+<!-- ════════════════════════════════════════════ -->
+
+<div class="section">
+  <div class="section-title">📝 Resumen: Lo Que Aprendiste</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">✓ Fórmulas</div>
+      <p>Comienzan con = y hacen cálculos automáticos</p>
+    </div>
+    <div class="card">
+      <div class="card-title">✓ Operadores</div>
+      <p>+, -, *, / para suma, resta, multiplicación, división</p>
+    </div>
+    <div class="card">
+      <div class="card-title">✓ Referencias</div>
+      <p>A1, B2, etc. Celdas que Excel conecta en fórmulas</p>
+    </div>
+    <div class="card">
+      <div class="card-title">✓ SUM</div>
+      <p>Función para sumar rápido: =SUM(A1:A3)</p>
+    </div>
+  </div>
+
+  <div style="margin-top: 20px; padding: 20px; background: rgba(46, 160, 67, 0.1); border-radius: 12px; border-left: 4px solid var(--primary);">
+    <p style="font-size: 1.05em;">
+      <strong>Lo más importante:</strong> Cuando cambiás un dato, Excel recalcula 
+      TODO en microsegundos. Por eso las fórmulas son tan poderosas.
+    </p>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- PRÓXIMA CLASE -->
+<!-- ════════════════════════════════════════════ -->
+
+<div class="section" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(59, 130, 246, 0.05)); border: 2px solid #3b82f6;">
+  <div class="section-title" style="color: #3b82f6;">📚 Próxima Clase</div>
+
+  <p style="font-size: 1.05em; margin-bottom: 15px; line-height: 1.8;">
+    La próxima semana continuamos con:
+  </p>
+
+  <ul style="margin: 0 0 15px 20px; font-size: 1.05em; line-height: 1.8;">
+    <li><strong>Más funciones:</strong> AVERAGE, MAX, MIN</li>
+    <li><strong>Gráficos:</strong> Convertir datos en visuales</li>
+    <li><strong>Tablas dinámicas:</strong> Análisis rápido de datos</li>
+  </ul>
+
+  <p style="padding: 15px; background: white; border-radius: 8px; color: var(--text); font-weight: 600;">
+    💡 Tarea: Traé un ejemplo de algo que podrías calcular con Excel 
+    (presupuesto, ahorros, producción, etc.)
+  </p>
+</div>
+
+<footer>
+  <strong>Prof. Pablo Limardo · Informática Aplicada 2°2°</strong><br>
+  Escuela Industrial N°9 · El Calafate · 2026
+</footer>
+
+</div>
+
+<script>
+function toggleTheme() {
+  const html = document.documentElement;
+  const btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'light';
+  
+  if (isDark) {
+    html.removeAttribute('data-theme');
+    btn.textContent = '☀️ Claro';
+    localStorage.setItem('theme_excel', 'dark');
+  } else {
+    html.setAttribute('data-theme', 'light');
+    btn.textContent = '🌙 Oscuro';
+    localStorage.setItem('theme_excel', 'light');
+  }
+}
+
+if (localStorage.getItem('theme_excel') === 'light') {
+  document.documentElement.setAttribute('data-theme', 'light');
+  document.getElementById('themeBtn').textContent = '🌙 Oscuro';
+}
+</script>
+
+</body>
+</html>
